@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <p class="eyebrow">TOKEN RADAR · AIRDROP BOARD</p>
+      <h1>Which pre-token protocol is worth farming next?</h1>
+      <p class="lede">Every protocol below records no token yet. Each is ranked by an implied
+      value computed from the snapshot's own figures — its TVL, its seven-day
+      growth, how long it has run with no token, and what tokens in its own
+      category trade at. Open a row for the model behind its number and a
+      seven-step farm plan with costs and times.</p>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+<main id="board" tabindex="-1">
+  <section class="controls" aria-label="Board controls">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" data-tab="board" aria-selected="true">Radar board</button>
+      <button type="button" role="tab" data-tab="live" aria-selected="false">Already trading</button>
+      <button type="button" role="tab" data-tab="model" aria-selected="false">How the model works</button>
+    </div>
+    <div class="filters" id="filters">
+      <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+      <label>Category <select id="category"></select></label>
+      <label>Chain <select id="chain"></select></label>
+      <label>Set <select id="set">
+        <option value="all">All rows</option>
+        <option value="watchlist">Watchlist only</option>
+        <option value="early">Early finds only</option>
+      </select></label>
+      <label>Sort by <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Age</option>
+      </select></label>
+    </div>
+  </section>
+  <section id="view-board" class="view" role="tabpanel">
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+            <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+            <th class="num">Implied value</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Select a row to open its detail view: the model behind its number and its farm plan.</p>
+  </section>
+  <section id="detail" class="detail" aria-live="polite"></section>
+  <section id="view-live" class="view" role="tabpanel" hidden>
+    <p class="count" id="live-count"></p>
+    <p class="note">These protocols already have a token that trades, so the board shows the
+    market's own value for them — never a model's guess — and they are not farmable
+    for a launch. They are here so the radar's two sets never mix.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th></tr>
+        </thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="view-model" class="view" role="tabpanel" hidden>
+    <h2>How the model works</h2>
+    <div id="model-body"></div>
+  </section>
+</main>
+<footer class="foot">
+  <p id="source-line"></p>
+  <p>Implied values are this radar's own claim from the snapshot's figures, not a
+  prediction that a token will launch or when. A protocol that records no token may
+  still have one its DefiLlama record does not carry. Built for the make.fun
+  token-radar-01 bounty. superbot.gg is a free model client that keeps the sessions
+  an entry like this one needs.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
